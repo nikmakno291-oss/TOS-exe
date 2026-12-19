@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{margin:0;background:#212121;color:#ececec;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;height:100vh;overflow:hidden}
+#sidebar{width:260px;background:#171717;padding:18px 12px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-size:21px;font-weight:750;padding:3px 10px 22px;letter-spacing:-.7px}
+.brand span{color:#75a7ff}
+button{font:inherit;cursor:pointer}
+.new-chat{background:transparent;color:#eee;border:1px solid #444;border-radius:9px;text-align:left;padding:10px 12px}
+.new-chat:hover{background:#292929}
+.history-title{font-size:12px;color:#999;padding:24px 10px 8px}
+#history{overflow:auto}
+.history-item{padding:9px 10px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#ccc}
+.history-item:hover,.history-item.active{background:#292929}
+.side-bottom{margin-top:auto;color:#888;font-size:12px;padding:12px 9px}
+main{display:flex;flex-direction:column;flex:1;min-width:0}
+header{height:58px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid #333}
+header strong{font-size:16px}
+.model{color:#999;font-size:12px;margin-left:4px}
+#menu{display:none;background:none;border:0;color:white;font-size:20px}
+.chat{flex:1;overflow:auto;padding:30px 18px 20px}
+.welcome{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#ddd}
+.welcome h1{font-size:27px;margin:12px 0 2px}
+.welcome p{color:#999}
+.orb{font-size:32px;color:#8ab4ff}
+#messages{max-width:820px;margin:auto}
+.message{display:flex;gap:14px;margin:24px auto;max-width:820px;white-space:pre-wrap;overflow-wrap:anywhere}
+.avatar{width:30px;height:30px;border-radius:50%;background:#343434;display:grid;place-items:center;flex-shrink:0;font-size:13px}
+.message.user .avatar{background:#536b9c}
+.content{padding-top:3px;min-width:0;flex:1}
+.content p{margin:0 0 12px}
+.content pre{background:#151515;padding:12px;border-radius:8px;overflow:auto}
+.content code{font-family:ui-monospace,monospace}
+.composer-wrap{padding:10px 18px 16px}
+.composer{max-width:820px;margin:auto;background:#303030;border:1px solid #484848;border-radius:17px;padding:10px 12px;display:flex;align-items:end;gap:10px}
+.composer textarea{background:transparent;color:white;border:0;outline:0;resize:none;flex:1;font:inherit;max-height:180px;padding:7px}
+.composer button{width:36px;height:36px;border:0;border-radius:50%;background:#eee;color:#222;font-size:23px;font-weight:700}
+.disclaimer{text-align:center;color:#888;font-size:11px;padding-top:8px}
+@media(max-width:650px){
+#sidebar{position:absolute;z-index:3;left:-270px;top:0;bottom:0;transition:left .2s}
+#sidebar.open{left:0}
+#menu{display:block}
+.model{display:none}
+.chat{padding:18px 12px}
+.composer-wrap{padding:8px 10px 12px}
+.welcome h1{font-size:23px}
+}

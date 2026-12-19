@@ -1,0 +1,47 @@
+name: Build cropAIctop for Windows
+
+on:
+  push:
+    paths:
+      - "cropAIctop/**"
+      - ".github/workflows/build-cropaictop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        working-directory: cropAIctop
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Check Python syntax
+        working-directory: cropAIctop
+        run: python -m py_compile server.py
+
+      - name: Build Windows EXE
+        working-directory: cropAIctop
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name cropAIctop --add-data "web;web" --collect-all requests server.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: cropAIctop-Windows
+          path: cropAIctop/dist/cropAIctop.exe
+          if-no-files-found: error
+          retention-days: 14

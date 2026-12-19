@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cropAIctop</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">crop<span>AI</span>ctop</div>
+  <button id="newChat" class="new-chat">＋ Новый чат</button>
+  <div class="history-title">История</div>
+  <div id="history"></div>
+  <div class="side-bottom">Nemotron 3.5 Super VL</div>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Меню">☰</button>
+    <strong>cropAIctop</strong>
+    <span class="model">Nemotron 3.5 Super VL</span>
+  </header>
+  <section id="chat" class="chat">
+    <div id="welcome" class="welcome">
+      <div class="orb">✳</div>
+      <h1>Чем могу помочь?</h1>
+      <p>Задай вопрос — cropAIctop ответит.</p>
+    </div>
+    <div id="messages"></div>
+  </section>
+  <div class="composer-wrap">
+    <form id="form" class="composer">
+      <textarea id="prompt" rows="1" placeholder="Напиши сообщение cropAIctop..." required></textarea>
+      <button id="send" type="submit" title="Отправить">↑</button>
+    </form>
+    <div class="disclaimer">Ответы ИИ могут содержать ошибки. Запросы выполняются через OpenRouter.</div>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
