@@ -1,0 +1,55 @@
+name: Temporary EXE import
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-exe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the verified Windows build
+        env:
+          PACKAGE_URL: 'https://sdmntprdenmarkeast.oaiusercontent.com/files/00000000-06e4-8210-97db-fafd71153639/raw?se=2026-12-19T11%3A11%3A53Z&sp=r&sv=2026-06-06&sr=b&scid=635ba2d2-f9f4-5be7-8bc2-981934ab07ae&skoid=1d6acb5b-b3f4-43ec-a5ec-b05c4a7708c8&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-19T09%3A29%3A31Z&ske=2026-12-20T09%3A29%3A31Z&sks=b&skv=2026-06-06&sig=PdyQIWdxHBhSuFizRKX57aqcVXkFxVEFhPv66KznmzE%3D'
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-all-errors "$PACKAGE_URL" --output /tmp/tos-studio.zip
+          unzip -Z1 /tmp/tos-studio.zip
+          mkdir -p /tmp/tos-studio-unpacked
+          unzip -j /tmp/tos-studio.zip "TOS Studio.exe" -d /tmp/tos-studio-unpacked
+          cp "/tmp/tos-studio-unpacked/TOS Studio.exe" "TOS Studio 0.1.3.exe"
+
+      - name: Verify Windows executable format
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+
+          path = Path("TOS Studio 0.1.3.exe")
+          data = path.read_bytes()
+          if len(data) < 256 or data[:2] != b"MZ":
+              raise SystemExit("Not a valid Windows PE executable: missing MZ header")
+          pe_offset = struct.unpack_from("<I", data, 0x3C)[0]
+          if data[pe_offset:pe_offset + 4] != b"PE\0\0":
+              raise SystemExit("Not a valid Windows PE executable: missing PE signature")
+          machine = struct.unpack_from("<H", data, pe_offset + 4)[0]
+          if machine != 0x8664:
+              raise SystemExit(f"Unexpected PE machine type: 0x{machine:04x}")
+          print(f"Verified x64 Windows PE: {path} ({len(data):,} bytes)")
+          PY
+
+      - name: Keep only executable files
+        run: |
+          git rm -f README.md .github/workflows/import-exe.yml
+          git add -- "TOS Studio 0.1.3.exe"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add TOS Studio 0.1.3 Windows executable"
+          git push origin HEAD:main
